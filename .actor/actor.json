@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "carrefour-scraper",
+    "title": "Carrefour Scraper",
+    "description": "Scrape Carrefour e-commerce platform for product catalogs, pricing, availability, and unit metrics. Ideal for FMCG retail intelligence.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Carrefour Scraper: Extract Retail Products & Prices",
+    "seoDescription": "Scrape Carrefour.fr to extract supermarket product details, dynamic pricing, categories, and stock availability. Perfect for FMCG market intelligence.",
+    "categories": ["E_COMMERCE", "DATA_EXTRACTION", "PRICING"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per product extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Carrefour Products",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["productName", "brand", "price", "category", "url"]
+                    }
+                }
+            }
+        }
+    }
+}

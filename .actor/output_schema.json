@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Carrefour Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Carrefour Products",
+            "type": "string",
+            "description": "Dataset containing scraped products from Carrefour",
+            "template": "default"
+        }
+    }
+}
